@@ -1,6 +1,6 @@
 import Dataset from "../datasets/dataset.model.js"
 import { getSignedDownloadUrl } from "../datasets/r2Storage.service.js"
-import { answerPrompt } from "./answerprompt.js"
+import { answerPrompt } from "./answerPrompt.js"
 import { buildContext } from "./buildContext.js"
 import { buildPrompt } from "./buildPrompt.js"
 import { executeSQL } from "./executeSQL.js"

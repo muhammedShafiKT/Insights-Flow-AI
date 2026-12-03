@@ -1,6 +1,6 @@
 import { getBrowser } from "../../config/puppeteer.js";
 
-export const exportDashboardpdfservice = async ({ datasetId, cookieValue, baseUrl }) => {
+export const exportDashboardpdfservice = async ({ datasetId, cookieValue, baseUrl,apiUrl  }) => {
   const browser = await getBrowser();
   const page = await browser.newPage();
 
@@ -8,7 +8,9 @@ export const exportDashboardpdfservice = async ({ datasetId, cookieValue, baseUr
     await page.setCookie({
       name: "accesstoken",
       value: cookieValue,
-      url: baseUrl,
+      url:apiUrl,
+      sameSite: "None",
+      secure: true,
     });
 
     await page.setViewport({ width: 1280, height: 900 });

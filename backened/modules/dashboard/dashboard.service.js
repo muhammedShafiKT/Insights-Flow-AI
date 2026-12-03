@@ -84,6 +84,7 @@ export const dashboardService = {
     datasetId: id,
     cookieValue: req.cookies.accesstoken,   // ✅ matches verifytoken.js
     baseUrl: process.env.CLIENT_URL,
+    apiUrl: process.env.API_URL,
   });
 
   res.set({

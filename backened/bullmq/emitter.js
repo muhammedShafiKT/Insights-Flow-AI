@@ -1,6 +1,14 @@
 import { Emitter } from "@socket.io/redis-emitter";
-import {redis} from "../config/redis.js"
+import { redis, redisConnect } from "../config/redis.js";
 
-export const emitter = new Emitter(redis)
-// emitter.js
-console.log("[emitter] redis options:", redis.options?.host, redis.options?.port, redis.options?.db);
+let emitterInstance;
+
+export async function getEmitter() {
+  if (!redis || !redis.isOpen) {
+    await redisConnect();
+  }
+  if (!emitterInstance) {
+    emitterInstance = new Emitter(redis);
+  }
+  return emitterInstance;
+}

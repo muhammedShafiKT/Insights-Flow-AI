@@ -1,3 +1,4 @@
+import "dotenv/config"
 import express from "express"
 import http from "http"
 import { initsocket } from "./config/socket.js"
@@ -27,7 +28,9 @@ app.use(cors({ origin: process.env.CLIENT_URL ,
 ))
 app.use(passport.initialize())
 app.use(express.json())
-
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 app.use("/api/auth",authRoutes)
 app.use("/api/datasets",datasetRoutes)
 app.use("/api/datasets",dashboardRoutes)

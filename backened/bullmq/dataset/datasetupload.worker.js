@@ -1,7 +1,6 @@
 import { Worker } from "bullmq"
 import JobModel from "../Job.model.js";
-import { emitter } from "../emitter.js";
-// import { datasetuploadQueue } from "./datasetuploadQueue.js";
+import { getEmitter } from "../emitter.js";
 import { connection } from "../connection.js"
 import mongoose from "mongoose";
 import { downloadFromR2 } from "../../modules/datasets/r2Storage.service.js";
@@ -25,6 +24,7 @@ try {
 const worker = new Worker("dataset-uploader",
   async (job) => {
     const { jobId, userId, r2Key, sizeBytes, originalName, fileType } = job.data
+    const emitter = await getEmitter();
     try {
       await JobModel.findByIdAndUpdate(jobId, { status: "active", progress: 10 })
       console.log("WORKER emitting to room:", `user:${userId}`, typeof userId)
@@ -37,13 +37,9 @@ const worker = new Worker("dataset-uploader",
         throw new Error("Dataset contains no rows")
       }
       const columns = extractColumns(rows);
-      // console.log(columns)
       const profile = generateProfile(columns);
-      // console.log(profile)
       const validation = validateProfile(profile)
-      // console.log("validation :",validation)
       const candidates = generateCandidates(validation, profile)
-
 
       const metadata = ExtractMetadata(rows);
       await JobModel.findByIdAndUpdate(jobId, { status: "active", progress: 60 })
@@ -61,7 +57,6 @@ const worker = new Worker("dataset-uploader",
           candidates,
           skipRows :headerRowIndex ,
           previewRows: rows.slice(0, 10),
-          // dashboard,
           status: "uploaded",
         });
 

@@ -1,3 +1,5 @@
+import dotenv from "dotenv";
+dotenv.config();
 import { redisConnect,redis } from "../config/redis.js"; // adjust path to match your structure
 
 process.on('unhandledRejection', (reason) => {

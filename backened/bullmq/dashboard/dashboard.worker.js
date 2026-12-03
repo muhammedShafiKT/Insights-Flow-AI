@@ -1,4 +1,3 @@
-// bullmq/dashboard.worker.js
 import { Worker } from "bullmq";
 import { connection } from "../connection.js";
 import Job from "../Job.model.js";
@@ -8,14 +7,13 @@ import { runAnalysis } from "../../services/analytics/runAnalysis.js";
 import { generateChart } from "../../services/generateDashboard/generateChart.js";
 import mongoose from "mongoose";
 import { createloggerforworkers } from "../../modules/utils/createloggerforworkers.js";
-import { emitter } from "../emitter.js";
+import { getEmitter } from "../emitter.js";
 
 const logger = createloggerforworkers("dashboard-worker")
 try {
   await mongoose.connect(process.env.MONGO_URL);
    logger()
   console.log(" dashboard Worker connected to MongoDB");
- 
 } catch (err) {
   console.error("Worker MongoDB connection error:", err);
 }
@@ -24,6 +22,7 @@ const worker = new Worker(
   "dashboard-generation",
   async (job) => {
     const { jobId, datasetId, selectedCandidates, r2Key, fileType, skipRows ,userId } = job.data;
+    const emitter = await getEmitter();
 
     await Job.findByIdAndUpdate(jobId, { status: "active", progress: 10 });
           console.log("WORKER emitting to room:", `user:${userId}`, typeof userId)
